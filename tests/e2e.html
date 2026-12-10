@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><body style="background:#fff">
+<header><div id="feed"><span id="feedtxt"></span></div></header><div id="settings" hidden></div><main id="view"></main><nav><button data-tab="check" class="on"></button><button data-tab="scan"></button><button data-tab="scores"></button></nav><div id="toast" hidden></div>
+<pre id="out"></pre>
+<script>
+localStorage.clear();
+var now = Date.now();
+// seeded: one trade that expired 4 minutes ago (late path -> candle estimate), one manual-fix candidate
+localStorage.setItem('sc_settings', JSON.stringify({key:'demo',pair:'EUR/USD',expiry:15,payout:85,hideSignal:false}));
+localStorage.setItem('sc_trades', JSON.stringify([
+ {id:'late1',pair:'EUR/USD',exp:60,start:now-300000,hunch:1,sig:{lean:-1,count:2,strength:'Medium',rule:'bb'},entry:1.0,state:'pending'}
+]));
+</script>
+<script src="../stats.js"></script><script src="../indicators.js"></script><script src="../app.js"></script>
+<script>
+var log=function(s){document.getElementById('out').textContent+=s+'\n'};
+setTimeout(function(){ // after first data load: tap CALL hunch
+  log('feed: '+document.getElementById('feedtxt').textContent);
+  log('lean text: '+(document.querySelector('.lean .big')||{}).textContent);
+  document.querySelector('[data-act=hunch][data-dir="1"]').click();
+},4000);
+setTimeout(function(){ log('toast: '+document.getElementById('toast').textContent); log('active: '+(document.getElementById('active')||{}).textContent); },6000);
+setTimeout(function(){
+  var t=JSON.parse(localStorage.getItem('sc_trades'));
+  log(JSON.stringify(t.map(function(x){return {id:x.id,state:x.state,hunch:x.hunch,h:x.hunchRes,s:x.sigRes,entry:x.entry,exit:x.exit,approx:x.exitApprox,err:x.err}})));
+  document.querySelector('[data-tab=scores]').click();
+  log('scores: '+document.getElementById('view').textContent.replace(/\s+/g,' ').slice(0,600));
+},45000);
+</script>
