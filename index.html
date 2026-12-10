@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e13">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Signal Checker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">Signal Checker</div>
+  <div id="feed" class="feed"><span class="dot"></span><span id="feedtxt">not loaded</span></div>
+  <button id="gear" class="gear" aria-label="Settings" data-act="settings">&#9881;</button>
+</header>
+<div id="settings" class="settings" hidden></div>
+<main id="view"></main>
+<nav>
+  <button data-tab="check" class="on">Check</button>
+  <button data-tab="scan">Scan</button>
+  <button data-tab="scores">Scores</button>
+</nav>
+<div id="toast" class="toast" hidden></div>
+<script src="stats.js"></script>
+<script src="indicators.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
